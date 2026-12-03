@@ -16,7 +16,7 @@ utf16_from_utf8 :: (str: string) -> result: [] u16, success: bool {
     assert(preflight_w_count > 0);
 
     status = UErrorCode.ZERO_ERROR;
-    w_str := NewArray(preflight_w_count + 1, UChar, initialized = false); // + 1 for zero-termination
+    w_str := NewArray(preflight_w_count + 1, UChar, initialize = false); // + 1 for zero-termination
     w_size: s32;
     u_strFromUTF8(w_str.data, cast(s32) w_str.count, *w_size, str.data, cast(s32) str.count, *status);
     if status != .ZERO_ERROR {
@@ -40,7 +40,7 @@ utf8_from_utf16 :: (w_str: [] u16) -> result: string, success: bool {
     assert(preflight_count > 0);
 
     status = UErrorCode.ZERO_ERROR;
-    str := cast(string) NewArray(preflight_count + 1, u8, initialized = false); // + 1 for zero-termination
+    str := cast(string) NewArray(preflight_count + 1, u8, initialize = false); // + 1 for zero-termination
     size: s32;
     u_strToUTF8(str.data, cast(s32) str.count, *size, w_str.data, cast(s32) w_str.count, *status);
     if status != .ZERO_ERROR {
@@ -78,7 +78,7 @@ format_date :: (format: *UDateFormat, date: UDate) -> string, success: bool {
     assert(status == .BUFFER_OVERFLOW_ERROR);
 
     status = .ZERO_ERROR;
-    buffer := NewArray(preflight_count + 1, u16, initialized = false,, temp); // + 1 for zero-termination
+    buffer := NewArray(preflight_count + 1, u16, initialize = false,, temp); // + 1 for zero-termination
     count := udat_format(format, date, buffer.data, cast(s32) buffer.count, null, *status);
     if status != .ZERO_ERROR {
         log_error("Could not format date %: %", date, status);
@@ -99,7 +99,7 @@ format_float64 :: (format: *UNumberFormat, value: float64) -> string, success: b
     assert(status == .BUFFER_OVERFLOW_ERROR);
 
     status = .ZERO_ERROR;
-    buffer := NewArray(preflight_count + 1, u16, initialized = false,, temp); // + 1 for zero-termination
+    buffer := NewArray(preflight_count + 1, u16, initialize = false,, temp); // + 1 for zero-termination
     count := unum_formatDouble(format, value, buffer.data, cast(s32) buffer.count, null, *status);
     if status != .ZERO_ERROR {
         log_error("Could not format number %: %", value, status);
